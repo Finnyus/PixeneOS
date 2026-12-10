@@ -1,7 +1,7 @@
 {
   "version": 2,
   "full": {
-    "location_ota": "https://github.com/Finnyus/PixeneOS/releases/download/2026120600/stallion-2026120600-apatch-11289-ec3d409.zip",
-    "location_csig": "https://github.com/Finnyus/PixeneOS/releases/download/2026120600/stallion-2026120600-apatch-11289-ec3d409.zip.csig"
+    "location_ota": "https://github.com/Finnyus/PixeneOS/releases/download/2026120600/stallion-2026120600-apatch-11307-bfb04ca.zip",
+    "location_csig": "https://github.com/Finnyus/PixeneOS/releases/download/2026120600/stallion-2026120600-apatch-11307-bfb04ca.zip.csig"
   }
 }
