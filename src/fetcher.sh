@@ -4,11 +4,13 @@
 
 source src/declarations.sh
 
-# Fetch the latest version of GrapheneOS, Magisk, and APatch and sets up the OTA URL
+# Fetch the latest version of GrapheneOS, Magisk, APatch, KernelPatch, and Custota and sets up the OTA URL
 function get_latest_version() {
   local latest_grapheneos_version
   local latest_magisk_version
   local latest_apatch_version
+  local latest_kernelpatch_version
+  local latest_custota_version
 
   latest_grapheneos_version=$(curl -sL "${GRAPHENEOS[OTA_BASE_URL]}/${DEVICE_NAME}-${GRAPHENEOS[UPDATE_CHANNEL]}" | sed 's/ .*//')
   # Annotated tags produce an extra `<tag>^{}` entry that must not become the version
@@ -27,6 +29,27 @@ function get_latest_version() {
       grep -E 'refs/tags/' |
       grep -v '\^{}$' |
       sed 's/refs\/tags\///' |
+      sort -V |
+      tail -n1
+  )
+  latest_kernelpatch_version=$(
+    git ls-remote --tags "${DOMAIN}/${APATCH[KERNELPATCH_REPO]}.git" |
+      awk -F'\t' '{print $2}' |
+      grep -E 'refs/tags/' |
+      grep -v '\^{}$' |
+      sed 's/refs\/tags\///' |
+      grep -v '-' |
+      sort -V |
+      tail -n1
+  )
+  latest_custota_version=$(
+    git ls-remote --tags "${DOMAIN}/chenxiaolong/Custota.git" |
+      awk -F'\t' '{print $2}' |
+      grep -E 'refs/tags/' |
+      grep -v '\^{}$' |
+      sed 's/refs\/tags\///' |
+      sed 's/^v//' |
+      grep -v '-' |
       sort -V |
       tail -n1
   )
@@ -66,6 +89,24 @@ function get_latest_version() {
       exit 1
     else
       VERSION[APATCH]="${latest_apatch_version}"
+    fi
+  fi
+
+  if [[ -z "${VERSION[KERNELPATCH]}" || "${VERSION[KERNELPATCH]}" == "latest" ]]; then
+    if [[ -z "${latest_kernelpatch_version}" ]]; then
+      error "Failed to get the latest KernelPatch version."
+      exit 1
+    else
+      VERSION[KERNELPATCH]="${latest_kernelpatch_version}"
+    fi
+  fi
+
+  if [[ -z "${VERSION[CUSTOTA]}" || "${VERSION[CUSTOTA]}" == "latest" ]]; then
+    if [[ -z "${latest_custota_version}" ]]; then
+      error "Failed to get the latest Custota version."
+      exit 1
+    else
+      VERSION[CUSTOTA]="${latest_custota_version}"
     fi
   fi
 }

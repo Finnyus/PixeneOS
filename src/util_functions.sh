@@ -159,7 +159,7 @@ function setup_apatch_dependencies() {
 
     rm -rf "${source_dir}" "${toolchain_dir}"
   else
-    local kp_base_url="${DOMAIN}/bmax121/KernelPatch/releases/download/${VERSION[KERNELPATCH]}"
+    local kp_base_url="${DOMAIN}/${APATCH[KERNELPATCH_REPO]}/releases/download/${VERSION[KERNELPATCH]}"
     log "Downloading prebuilt KernelPatch \`${VERSION[KERNELPATCH]}\`..."
     curl -sLf "${kp_base_url}/kpimg-android" --output "${kpimg}"
     curl -sLf "${kp_base_url}/kptools-linux" --output "${kptools}"

@@ -48,8 +48,8 @@ check_url "magisk" "${DOMAIN}/${MAGISK[REPOSITORY]}/releases/download/${VERSION[
 
 # APatch and KernelPatch assets
 check_url "apatch-release" "${DOMAIN}/${APATCH[REPOSITORY]}/releases/tag/${VERSION[APATCH]}"
-check_url "kernelpatch-kpimg" "${DOMAIN}/bmax121/KernelPatch/releases/download/${VERSION[KERNELPATCH]}/kpimg-android"
-check_url "kernelpatch-kptools" "${DOMAIN}/bmax121/KernelPatch/releases/download/${VERSION[KERNELPATCH]}/kptools-linux"
+check_url "kernelpatch-kpimg" "${DOMAIN}/${APATCH[KERNELPATCH_REPO]}/releases/download/${VERSION[KERNELPATCH]}/kpimg-android"
+check_url "kernelpatch-kptools" "${DOMAIN}/${APATCH[KERNELPATCH_REPO]}/releases/download/${VERSION[KERNELPATCH]}/kptools-linux"
 check_url "kernelpatch-toolchain" "${APATCH[TOOLCHAIN_URL]}"
 
 # GrapheneOS OTA for the configured device

@@ -6,7 +6,7 @@ PixeneOS is a `shell` script designed to patch GrapheneOS OTA (Over The Air) ima
 
 ## Features
 
-- [APatch](https://github.com/bmax121/APatch) ([KernelPatch](https://github.com/david568303/KernelPatch))
+- [APatch](https://github.com/bmax121/APatch) ([KernelPatch](https://github.com/bmax121/KernelPatch))
 - [BCR](https://github.com/chenxiaolong/BCR)
 - [Custota](https://github.com/chenxiaolong/Custota)
 - [Magisk](https://github.com/pixincreate/Magisk)

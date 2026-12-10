@@ -29,15 +29,6 @@
       customType: "regex",
       fileMatch: ["src/declarations.sh"],
       matchStrings: [
-        'VERSION\\[CUSTOTA\\]=\\"\\$\\{VERSION\\[CUSTOTA\\]:-(?<currentValue>.*?)\\}"',
-      ],
-      depNameTemplate: "chenxiaolong/Custota",
-      datasourceTemplate: "github-releases",
-    },
-    {
-      customType: "regex",
-      fileMatch: ["src/declarations.sh"],
-      matchStrings: [
         'VERSION\\[ALTERINSTALLER\\]=\\"\\$\\{VERSION\\[ALTERINSTALLER\\]:-(?<currentValue>.*?)\\}"',
       ],
       depNameTemplate: "chenxiaolong/AlterInstaller",
@@ -78,16 +69,6 @@
       ],
       depNameTemplate: "chenxiaolong/afsr",
       datasourceTemplate: "github-releases",
-    },
-    {
-      customType: "regex",
-      fileMatch: ["src/declarations.sh"],
-      matchStrings: [
-        'VERSION\\[KERNELPATCH\\]=\\"\\$\\{VERSION\\[KERNELPATCH\\]:-(?<currentValue>.*?)\\}"',
-      ],
-      depNameTemplate: "bmax121/KernelPatch",
-      datasourceTemplate: "github-releases",
-      versioningTemplate: "loose",
     },
   ],
 }
